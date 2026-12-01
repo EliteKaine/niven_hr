@@ -1,0 +1,26 @@
+# PyCharm / JetBrains IDE
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Python Bytecode & Caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual Environments & Secrets
+.venv/
+venv/
+env/
+.env
+
+# Distribution & Packaging
+build/
+dist/
+*.egg-info/
+
