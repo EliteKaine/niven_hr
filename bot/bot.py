@@ -10,12 +10,15 @@ See LICENCE.md for the full licence.
 import os
 import discord
 from discord.ext import commands
+from pymongo import AsyncMongoClient
 
 class Niven(commands.Bot):
-    def __init__(self):
+    def __init__(self, mongo_uri: str):
         intents = discord.Intents.default()
         intents.message_content = True
         super().__init__(command_prefix="!", intents=intents)
+        self.mongo = AsyncMongoClient(mongo_uri)
+        self.db = self.mongo["elite_community"]
 
     async def setup_hook(self) -> None:
         # load cogs
@@ -26,3 +29,7 @@ class Niven(commands.Bot):
 
     async def on_ready(self):
         print(f"{self.user} is online.")
+
+    async def close(self):
+        await self.mongo.close()
+        await super().close()

@@ -23,7 +23,7 @@ async def main() -> None:
     # environment vars
     load_dotenv()
     disc_token = os.getenv("DISCORD_TOKEN") # discord bot token, required for discord access
-    # db_token = os.getenv("DATABASE_TOKEN") # db token, required to read/write from db
+    db_uri = os.getenv("DATABASE_URI") # db uri, required to read/write from db
 
     if not disc_token:
         logging.critical("Critical failure: no discord token")
@@ -37,7 +37,7 @@ async def main() -> None:
 
     discord.utils.setup_logging(level=logging.INFO) # set logging level
 
-    async with Niven() as bot:
+    async with Niven(db_uri) as bot:
         await bot.start(disc_token)
 
 if __name__ == "__main__":
