@@ -23,3 +23,6 @@ class Niven(commands.Bot):
             if filename.endswith(".py") and not filename.startswith("_"):
                 await self.load_extension(f"bot.cogs.{filename[:-3]}") # load cog w/ filename, slice off .py
         await self.tree.sync()
+
+    async def on_ready(self):
+        print(f"{self.user} is online.")
