@@ -16,6 +16,7 @@ class Niven(commands.Bot):
     def __init__(self, mongo_uri: str):
         intents = discord.Intents.default()
         intents.message_content = True
+        intents.members = True
         super().__init__(command_prefix="!", intents=intents)
         self.mongo = AsyncMongoClient(mongo_uri)
         self.db = self.mongo["elite_community"]

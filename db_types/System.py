@@ -2,6 +2,6 @@ from typing import TypedDict
 from typing import NotRequired
 
 class System(TypedDict):
-    systemName: str
+    _id: str
     controller: NotRequired[str]
     architect: NotRequired[str]

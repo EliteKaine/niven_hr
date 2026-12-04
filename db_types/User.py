@@ -3,7 +3,7 @@ from typing import TypedDict, NotRequired
 
 class User(TypedDict):
     """User type. All fields required except rank. The system treats an empty rank as Pledge-level."""
-    name: str
+    _id: str
     allegiance: str
     affiliations: list
     lastActivity: NotRequired[datetime.date]
